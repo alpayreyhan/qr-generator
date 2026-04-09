@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profesyonel QR Kod Oluşturucu</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            bg: '#020617',     // slate-950
+                            panel: '#1e293b',  // slate-800
+                            border: '#334155'  // slate-700
+                        },
+                        primary: {
+                            DEFAULT: '#10b981', // emerald-500
+                            hover: '#059669'    // emerald-600
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- QR Code Styling Library -->
+    <script src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+</head>
+<body class="bg-dark-bg text-gray-100 min-h-screen flex flex-col font-sans transition-colors duration-300">
+    
+    <!-- Navbar -->
+    <nav class="w-full bg-dark-panel border-b border-dark-border py-4 px-6 md:px-12 flex justify-between items-center z-10 glass-nav">
+        <div class="flex items-center gap-3">
+            <div class="bg-primary p-2 rounded-lg text-white shadow-lg shadow-primary/30">
+                <i class="fa-solid fa-qrcode text-xl"></i>
+            </div>
+            <h1 class="text-2xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 to-teal-400">QR Generator Premium</h1>
+        </div>
+        <div class="text-sm text-gray-400 hidden sm:block">Canlı Önizlemeli ve Gelişmiş Özelleştirilebilir</div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 py-8 md:py-12 flex flex-col lg:flex-row gap-8 items-start justify-center text-slate-100">
+        
+        <!-- Left Panel: Controls (Minimalist Concept) -->
+        <section class="w-full lg:w-5/12 bg-dark-panel rounded-2xl border border-dark-border p-6 shadow-2xl glass-panel relative overflow-hidden flex flex-col">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+            
+            <h2 class="text-xl font-bold mb-6 text-white tracking-wide">
+                Karekod Oluştur
+            </h2>
+
+            <!-- Core Section: Link Input & Main Generate Button -->
+            <div class="space-y-4 mb-4 z-10">
+                <div class="input-group">
+                    <label for="qr-data" class="block text-sm font-medium text-gray-300 mb-2">Hedef Bağlantı veya Metin</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fa-solid fa-link text-gray-500"></i>
+                        </div>
+                        <input type="text" id="qr-data" placeholder="https://..." 
+                            class="w-full bg-gray-800/80 border border-gray-600 rounded-xl pl-10 pr-4 py-4 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all placeholder-gray-500 text-sm shadow-inner">
+                    </div>
+                </div>
+
+                <button id="main-generate-btn" class="w-full bg-primary hover:bg-primary-hover text-slate-100 font-semibold py-4 px-4 rounded-xl shadow-[0_0_20px_rgba(16,185,129,0.4)] transition-all transform hover:-translate-y-0.5 active:scale-95 flex justify-center items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    Oluştur
+                </button>
+            </div>
+
+            <hr class="border-gray-700/60 my-2">
+
+            <!-- Advanced Customization Accordion Button -->
+            <button id="accordion-btn" class="w-full flex items-center justify-between py-3 px-2 text-gray-400 hover:text-gray-200 transition-colors group z-10 mt-2">
+                <div class="flex items-center gap-2 font-medium">
+                    <i class="fa-solid fa-sliders text-gray-500 group-hover:text-primary transition-colors"></i>
+                    Gelişmiş Özelleştirme
+                </div>
+                <i class="fa-solid fa-chevron-down transition-transform duration-300 transform" id="accordion-icon"></i>
+            </button>
+
+            <!-- Accordion Content (Initially max-height: 0) -->
+            <div id="accordion-content" class="w-full overflow-hidden transition-all duration-500 ease-in-out z-10" style="max-height: 0px; opacity: 0;">
+                <div class="space-y-6 pt-4 pb-2" id="controls-form">
+                    
+                    <!-- Error Correction -->
+                    <div class="input-group">
+                        <label for="error-correction" class="block text-xs font-medium text-gray-400 mb-2">Hata Düzeltme Seviyesi (Logo için)</label>
+                        <select id="error-correction" class="w-full bg-gray-800/50 border border-gray-600 rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm appearance-none cursor-pointer">
+                            <option value="L">Düşük (%7 Kayıp Kurtarma)</option>
+                            <option value="M">Orta (%15 Kayıp Kurtarma)</option>
+                            <option value="Q" selected>Yüksek (%25 Kayıp Kurtarma)</option>
+                            <option value="H">En Yüksek (%30 Kayıp Kurtarma)</option>
+                        </select>
+                    </div>
+
+                    <!-- Nokta ve Köşe (Eye) Stilleri -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="input-group">
+                            <label for="dot-style" class="block text-xs font-medium text-gray-400 mb-2">Nokta Stili</label>
+                            <select id="dot-style" class="w-full bg-gray-800/50 border border-gray-600 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-primary outline-none">
+                                <option value="square">Kare</option>
+                                <option value="rounded" selected>Yuvarlatılmış</option>
+                                <option value="dots">Noktalı</option>
+                                <option value="classy">Klas</option>
+                                <option value="classy-rounded">Klas Yuvarlak</option>
+                                <option value="extra-rounded">Ekstra Yuvarlak</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="corner-outer-style" class="block text-xs font-medium text-gray-400 mb-2">Köşe Çerçeve</label>
+                            <select id="corner-outer-style" class="w-full bg-gray-800/50 border border-gray-600 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-primary outline-none">
+                                <option value="square">Kare</option>
+                                <option value="extra-rounded" selected>Yuvarlatılmış</option>
+                                <option value="dot">Dairesel</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group md:col-span-2">
+                            <label for="corner-inner-style" class="block text-xs font-medium text-gray-400 mb-2">Köşe İç Merkez</label>
+                            <select id="corner-inner-style" class="w-full bg-gray-800/50 border border-gray-600 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-primary outline-none">
+                                <option value="square">Kare</option>
+                                <option value="dot" selected>Dairesel</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Colors -->
+                    <div class="space-y-4 bg-gray-800/30 p-4 rounded-xl border border-gray-700/50">
+                        <div class="flex items-center gap-2 mb-2">
+                            <input type="checkbox" id="use-gradient" class="w-4 h-4 rounded bg-gray-800 border-gray-600 text-primary focus:ring-primary focus:ring-offset-gray-900 cursor-pointer">
+                            <label for="use-gradient" class="text-sm font-medium text-gray-300 cursor-pointer">QR İçin Gradyan Renk Kullan</label>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="input-group">
+                                <label for="qr-color-1" class="block text-xs font-medium text-gray-400 mb-2" id="qr-color-label">QR Rengi</label>
+                                <div class="flex items-center gap-3 bg-gray-800/50 border border-gray-600 p-2 rounded-xl focus-within:ring-2 focus-within:ring-primary transition-all">
+                                    <input type="color" id="qr-color-1" value="#3b82f6" class="w-8 h-8 rounded cursor-pointer border-0 p-0 bg-transparent">
+                                    <span class="text-xs font-mono text-gray-400" id="qr-color-1-hex">#3b82f6</span>
+                                </div>
+                            </div>
+
+                            <div class="input-group transition-all opacity-50 pointer-events-none" id="qr-color-2-group">
+                                <label for="qr-color-2" class="block text-xs font-medium text-gray-400 mb-2">İkinci Renk (Gradyan)</label>
+                                <div class="flex items-center gap-3 bg-gray-800/50 border border-gray-600 p-2 rounded-xl focus-within:ring-2 focus-within:ring-primary transition-all">
+                                    <input type="color" id="qr-color-2" value="#10b981" class="w-8 h-8 rounded cursor-pointer border-0 p-0 bg-transparent">
+                                    <span class="text-xs font-mono text-gray-400" id="qr-color-2-hex">#10b981</span>
+                                </div>
+                            </div>
+                            
+                            <div class="input-group md:col-span-2">
+                                <label for="bg-color" class="block text-xs font-medium text-gray-400 mb-2">Arka Plan Rengi</label>
+                                <div class="flex items-center gap-3 bg-gray-800/50 border border-gray-600 p-2 rounded-xl focus-within:ring-2 focus-within:ring-primary transition-all">
+                                    <input type="color" id="bg-color" value="#ffffff" class="w-8 h-8 rounded cursor-pointer border-0 p-0 bg-transparent">
+                                    <span class="text-xs font-mono text-gray-400" id="bg-color-hex">#ffffff</span>
+                                    <input type="checkbox" id="bg-transparent" class="ml-auto w-4 h-4 rounded bg-gray-800 border-gray-600 text-primary">
+                                    <label for="bg-transparent" class="text-xs text-gray-400">Şeffaf</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Logo Upload -->
+                    <div class="input-group">
+                        <label class="block text-xs font-medium text-gray-400 mb-2">Merkez Logo/İkon Ekle (İsteğe Bağlı)</label>
+                        <label for="logo-upload" class="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-gray-600 rounded-xl cursor-pointer bg-gray-800/30 hover:bg-gray-800/60 transition-colors group">
+                            <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                                <i class="fa-solid fa-image text-2xl text-gray-400 group-hover:text-primary transition-colors mb-2"></i>
+                                <p class="mb-1 text-xs text-gray-400 group-hover:text-gray-300"><span class="font-semibold">Resim Seç</span> veya sürükle</p>
+                            </div>
+                            <input id="logo-upload" type="file" class="hidden" accept="image/*" />
+                        </label>
+                        
+                        <div id="logo-preview-container" class="hidden mt-3 flex items-center justify-between bg-gray-800/50 border border-gray-600 p-2 rounded-lg">
+                            <div class="flex items-center gap-3 overflow-hidden">
+                                <img id="logo-preview-img" src="" alt="Seçilen Logo" class="w-8 h-8 object-contain rounded bg-white p-0.5">
+                                <span id="logo-filename" class="text-xs text-gray-400 truncate w-32">logo.png</span>
+                            </div>
+                            <button id="remove-logo-btn" title="Logoyu Kaldır" class="text-red-400 hover:text-red-300 p-1 transition-colors">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Panel: Preview -->
+        <section class="w-full lg:w-5/12 flex flex-col items-center gap-6 sticky top-8">
+            <div class="w-full aspect-square max-w-sm rounded-[2rem] p-6 flex items-center justify-center relative transition-all shadow-[0_0_50px_rgba(16,185,129,0.15)] bg-gradient-to-br from-emerald-950 to-slate-950 border border-slate-700/50 before:absolute before:inset-0 before:-z-10 before:bg-gradient-to-br before:from-emerald-500/20 before:to-teal-500/20 before:blur-2xl before:rounded-[2rem]">
+                
+                <div id="qr-placeholder" class="text-center text-gray-400 flex flex-col items-center absolute inset-0 justify-center z-10 transition-opacity duration-300">
+                    <i class="fa-solid fa-qrcode text-6xl mb-4 text-gray-300 opacity-50 drop-shadow-lg"></i>
+                    <p class="text-base font-medium">Hedef bağlantıyı girin</p>
+                </div>
+                
+                <div id="canvas-container" class="w-full h-full flex justify-center items-center relative opacity-0 scale-95 transition-all duration-300 overflow-hidden rounded-xl shadow-xl">
+                   <!-- qr-code-styling elemanı -->
+                </div>
+                
+            </div>
+
+            <!-- Export & Share Area -->
+            <div class="w-full max-w-sm bg-dark-panel p-4 rounded-2xl border border-dark-border shadow-lg">
+                <div class="flex gap-2 mb-4">
+                    <select id="download-format" class="bg-gray-800 border border-gray-600 rounded-xl px-3 py-2 text-sm text-gray-200 outline-none focus:ring-2 focus:ring-primary flex-grow cursor-pointer font-medium">
+                        <option value="png">PNG İndir (Resim)</option>
+                        <option value="svg">SVG İndir (Vektörel)</option>
+                    </select>
+                </div>
+                
+                <div class="flex gap-3">
+                    <button id="download-btn" disabled class="flex-1 bg-primary hover:bg-primary-hover disabled:bg-gray-700 disabled:text-gray-500 disabled:cursor-not-allowed disabled:shadow-none text-slate-100 font-medium py-3 px-4 rounded-xl shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-all transform active:scale-95 flex justify-center items-center gap-2 group">
+                        <i class="fa-solid fa-download group-hover:-translate-y-1 transition-transform"></i>
+                        <span>İndir</span>
+                    </button>
+                    
+                    <button id="copy-btn" disabled class="flex-1 bg-slate-700 hover:bg-slate-600 disabled:bg-slate-800 disabled:text-gray-500 disabled:cursor-not-allowed text-slate-100 font-medium py-3 px-4 rounded-xl shadow-[0_0_20px_rgba(51,65,85,0.3)] transition-all transform active:scale-95 flex justify-center items-center gap-2 group relative overflow-hidden">
+                        <i class="fa-solid fa-copy group-hover:-translate-y-1 transition-transform"></i>
+                        <span>Kopyala</span>
+                    </button>
+                </div>
+            </div>
+            
+        </section>
+
+    </main>
+
+    <!-- Footer with personalization & GitHub Icon -->
+    <footer class="w-full bg-dark-panel border-t border-dark-border py-8 mt-auto relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none"></div>
+        <div class="container mx-auto px-4 flex flex-col items-center gap-4 relative z-10">
+            
+            <div class="flex flex-col md:flex-row items-center justify-center gap-2 md:gap-6 text-sm font-medium text-gray-400">
+                <span class="flex items-center gap-2 bg-gray-800/80 px-4 py-2 rounded-full border border-gray-700/50 text-xs md:text-sm">
+                    <i class="fa-solid fa-building-columns text-emerald-400"></i>
+                    HATAY MUSTAFA KEMAL ÜNİVERSİTESİ
+                </span>
+                <span class="hidden md:inline-block text-gray-600">|</span>
+                <span class="flex items-center gap-2 px-4 py-2 text-xs md:text-sm">
+                    <i class="fa-solid fa-code text-primary"></i>
+                    Geliştirici: ALPAY REYHAN
+                </span>
+            </div>
+
+            <a href="https://github.com/alpayreyhan" target="_blank" rel="noopener noreferrer" class="mt-2 text-gray-400 hover:text-white bg-gray-800 hover:bg-gray-700 p-3 rounded-full transition-all border border-gray-700 hover:border-gray-500 hover:shadow-[0_0_15px_rgba(255,255,255,0.1)] group">
+                 <i class="fa-brands fa-github text-xl group-hover:scale-110 transition-transform"></i>
+                 <span class="sr-only">GitHub Profilim</span>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>

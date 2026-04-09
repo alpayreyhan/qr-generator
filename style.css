@@ -1,0 +1,60 @@
+/* Custom CSS for QR Kod Oluşturucu Premium */
+
+html {
+    scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0f172a; 
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155; 
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #475569; 
+}
+
+/* Glassmorphism Classes */
+.glass-nav {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-panel {
+    background: rgba(30, 41, 59, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+/* Inputs / Transitions */
+.input-group:focus-within label {
+    color: #3b82f6;
+    transition: color 0.3s ease;
+}
+
+/* Hide default color input wrappers */
+input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+input[type="color"]::-webkit-color-swatch {
+    border: none;
+    border-radius: 0.25rem;
+}
+
+/* Kopyala butonu başarılı olduğunda belirdiğinde */
+.copy-success {
+    background-color: #10b981 !important; /* emerald-500 */
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.5) !important;
+}
+
+.copy-success i {
+    color: white;
+}
